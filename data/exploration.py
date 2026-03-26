@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2_contingency
 
 
 # verifier si le dataset contient des valeurs manquantes
@@ -29,3 +30,11 @@ def count_all_outlier(data_frame: pd.DataFrame):
     for column in df.columns:
         data[column] = count_outlier_per_column(df, column)
     return data
+
+
+def teste_spearman(data_frame: pd.DataFrame, facteur: str):
+    pass
+
+
+def teste_kruskal_wallis(data_frame: pd.DataFrame, facteur: str):
+    pass

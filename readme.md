@@ -22,3 +22,10 @@ Après analyse, il en ressort que:
 * Par ailleur, notre dataset ne contient pas de doublons
 
 ### Règles de nettoyage
+
+* Les valeurs manquantes numériques seront remplacées par la médiane
+* Vu le nombre considérable de valeurs abérrantes, nous allons normaliser les données et utiliser la transformation logarithmique **y = log(x + 1)**
+
+## 2. Analyser les facteurs influençant les achats en ligne
+
+Dans le but d'identifier les facteurs influençant les achats en ligne, il sied d'effectuer le test de **Spearman** pour les facteurs numeriques et celui de **Kruskal-Wallis** pour les facteurs categoriels. Nous soupçonnons que les différents facteurs capable d'influencer les achats en lignes sont: **l'age, le niveau educatifs, le statut maritime, le revenu annuel et le pays de residence**

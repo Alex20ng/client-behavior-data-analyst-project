@@ -1,11 +1,12 @@
 import numpy as np
 import pandas as pd
 from data.exploration import search_missing_value
-from output.outlier import visualisation_outlier
+from output.graphiques import visualisation_outlier, visualisation_facteur_vs_nb_achat
 from data.cleaning import (
     modifier_les_types_incoherents,
     remplacer_year_bith_par_age,
-    verifier_la_presence_des_doublons,
+    gerer_les_outlier,
+    gerer_les_valeurs_manquantes,
 )
 import matplotlib.pyplot as plt
 
@@ -15,3 +16,7 @@ data_frame = pd.DataFrame(df)
 
 modifier_les_types_incoherents(data_frame)
 remplacer_year_bith_par_age(data_frame)
+
+data = gerer_les_valeurs_manquantes(data_frame)
+
+visualisation_facteur_vs_nb_achat(data, "Age")
