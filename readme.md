@@ -36,4 +36,4 @@ Pour y remédier on a dû fusionner les réponses synonymes et supprimer les ré
 
 ## 2. Analyser les facteurs influençant les achats en ligne
 
-Dans le but d'identifier les facteurs influençant les achats en ligne, il sied d'effectuer le test de **Pearson** pour les facteurs numeriques et celui de **Kruskal-Wallis** pour les facteurs categoriels. Nous soupçonnons que les différents facteurs capable d'influencer les achats en ligne sont: **l'age, le niveau educatifs, le statut maritime, le revenu annuel et le pays de residence**
+Dans le but d'identifier les facteurs influençant les achats en ligne, il sied d'effectuer le test de **Pearson** pour les facteurs numeriques et celui de **Kruskal-Wallis** pour les facteurs categoriels. Nous soupçonnons que les différents facteurs capable d'influencer les achats en ligne sont: **l'age, le niveau educatifs, le statut maritime, le revenu annuel,le nombre d'enfants et d'adolescents et le pays de residence**

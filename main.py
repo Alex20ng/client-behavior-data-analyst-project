@@ -20,11 +20,11 @@ data_frame = pd.DataFrame(df)
 
 modifier_les_types_incoherents(data_frame)
 remplacer_year_bith_par_age(data_frame)
-gerer_les_champs_incoherents(data_frame)
+data_frame = gerer_les_champs_incoherents(data_frame)
 
 data = gerer_les_valeurs_manquantes(data_frame)
 
 cleaned_data = gerer_les_outlier(data)
-"""
-print(data["Marital_Status"].value_counts())
-visualisation_facteur_vs_nb_achat(data, "Marital_Status", "scatter")"""
+
+
+visualisation_facteur_vs_nb_achat(cleaned_data, "Age", "histogramme")

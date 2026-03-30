@@ -29,10 +29,12 @@ def gerer_les_champs_incoherents(data_frame: pd.DataFrame):
         {"Alone": "Single", "Together": "Married"}
     )
 
+    data_frame["Education"] = data_frame["Education"].replace(
+        {"2n Cycle": "Master", "Graduation": "Bachelor"}
+    )
+
     data_frame = data_frame[
-        ~data_frame["Marital_Status"].str.contains(
-            "yolo | absurd", case=False, na=False
-        )
+        ~data_frame["Marital_Status"].str.contains(r"YOLO|Absurd", case=False, na=False)
     ]
 
     return data_frame
@@ -42,6 +44,10 @@ def gerer_les_valeurs_manquantes(data_frame: pd.DataFrame):
     return data_frame.fillna(data_frame["Income"].median())
 
 
-def gerer_les_outlier(data_frame: pd.DataFrame):
-    df = data_frame.select_dtypes("number")
-    return np.log1p(df)
+def gerer_les_outlier(data_frame: pd.DataFrame) -> pd.DataFrame:
+    num_data: pd.DataFrame = np.log1p(data_frame.select_dtypes(include="number"))
+    cat_data: pd.DataFrame = data_frame.select_dtypes(exclude="number")
+
+    df = pd.concat([num_data, cat_data], axis=1)
+
+    return df
