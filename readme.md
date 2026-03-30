@@ -20,7 +20,15 @@ Après analyse, il en ressort que:
     * 8 dans la colonne **NumWebVisitsMonth**
 
 * Par ailleur, notre dataset ne contient pas de doublons
+* On a remarqué dans le champs **Marital_Status** des reponses incoherentes tels que:
+    * YOLO
+    * Absurd
 
+d'autant plus il y'avait des reponses designant la même chose tels que:
+    - *Alone et Single*
+    - *Married et Together* 
+
+Pour y remédier on a dû fusionner les réponses synonymes et supprimer les réponses incohérentes.
 ### Règles de nettoyage
 
 * Les valeurs manquantes numériques seront remplacées par la médiane
@@ -28,4 +36,4 @@ Après analyse, il en ressort que:
 
 ## 2. Analyser les facteurs influençant les achats en ligne
 
-Dans le but d'identifier les facteurs influençant les achats en ligne, il sied d'effectuer le test de **Spearman** pour les facteurs numeriques et celui de **Kruskal-Wallis** pour les facteurs categoriels. Nous soupçonnons que les différents facteurs capable d'influencer les achats en lignes sont: **l'age, le niveau educatifs, le statut maritime, le revenu annuel et le pays de residence**
+Dans le but d'identifier les facteurs influençant les achats en ligne, il sied d'effectuer le test de **Pearson** pour les facteurs numeriques et celui de **Kruskal-Wallis** pour les facteurs categoriels. Nous soupçonnons que les différents facteurs capable d'influencer les achats en ligne sont: **l'age, le niveau educatifs, le statut maritime, le revenu annuel et le pays de residence**

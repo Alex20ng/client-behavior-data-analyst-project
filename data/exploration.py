@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2_contingency
+from scipy.stats import pearsonr, kruskal
 
 
 # verifier si le dataset contient des valeurs manquantes
@@ -32,9 +32,11 @@ def count_all_outlier(data_frame: pd.DataFrame):
     return data
 
 
-def teste_spearman(data_frame: pd.DataFrame, facteur: str):
-    pass
+def teste_pearson(data_frame: pd.DataFrame, facteur: str):
+    corr, p_value = pearsonr(data_frame[facteur], data_frame["NumWebPurchases"])
+    return corr, p_value
 
 
 def teste_kruskal_wallis(data_frame: pd.DataFrame, facteur: str):
-    pass
+    stat, p_value = kruskal(data_frame)
+    return stat, p_value

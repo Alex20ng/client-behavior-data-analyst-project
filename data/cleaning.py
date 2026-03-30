@@ -1,9 +1,6 @@
 from datetime import datetime
 import numpy as np
 import pandas as pd
-from sklearn.pipeline import Pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 
 def modifier_les_types_incoherents(data_frame: pd.DataFrame):
@@ -27,6 +24,20 @@ def verifier_la_presence_des_doublons(data_frame: pd.DataFrame):
     return data_frame.duplicated().sum()
 
 
+def gerer_les_champs_incoherents(data_frame: pd.DataFrame):
+    data_frame["Marital_Status"] = data_frame["Marital_Status"].replace(
+        {"Alone": "Single", "Together": "Married"}
+    )
+
+    data_frame = data_frame[
+        ~data_frame["Marital_Status"].str.contains(
+            "yolo | absurd", case=False, na=False
+        )
+    ]
+
+    return data_frame
+
+
 def gerer_les_valeurs_manquantes(data_frame: pd.DataFrame):
     return data_frame.fillna(data_frame["Income"].median())
 
@@ -34,23 +45,3 @@ def gerer_les_valeurs_manquantes(data_frame: pd.DataFrame):
 def gerer_les_outlier(data_frame: pd.DataFrame):
     df = data_frame.select_dtypes("number")
     return np.log1p(df)
-
-
-# Nettoyage des donnees
-def nettoyage():
-    num_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
-        ]
-    )
-
-    cat_pipeline = Pipeline(
-        steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            "encoder",
-            OneHotEncoder(handle_unknown="ignore"),
-        ]
-    )
-
-    return num_pipeline, cat_pipeline
